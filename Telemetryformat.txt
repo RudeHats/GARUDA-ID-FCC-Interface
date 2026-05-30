@@ -1,0 +1,47 @@
+Rocket and Cansat Data Packet Format
+
+1. Rocket Data packet format 
+No,Field,Bytes,Data Type,Unit,Value/Notes
+2,Altitude,4,FLOAT32,m,Sensor Reading
+3,Pressure,4,FLOAT32,mBar,Sensor Reading
+4,Acceleration X,4,FLOAT32,m/s2,Sensor Reading
+4,Acceleration Y,4,FLOAT32,m/s2,Sensor Reading
+4,Acceleration Z,4,FLOAT32,m/s2,Sensor Reading
+5,Angle X,4,FLOAT32,°,Sensor Reading
+5,Angle Y,4,FLOAT32,°,Sensor Reading
+5,Angle Z,4,FLOAT32,°,Sensor Reading
+11.teamId, 
+12.packetNumber++,
+13.temperature
+14.batteryVoltage,
+15.gpsTime,
+16.gpsLat,
+17.gpsLon,
+18.gpsAlt,
+19.gpsSats,
+20.flightSoftwareStatus
+
+
+
+2. CanSat/Payload Data packet format
+No,Field,Bytes,Data Type,Unit,Value/Notes
+No,Field,Bytes,Data Type,Unit,Value/Notes
+1,Header,1,BYTE,-,0xAB
+2,Altitude,4,FLOAT32,m,Sensor Reading
+3,Pressure,4,FLOAT32,mBar,Sensor Reading
+4,Acceleration X,4,FLOAT32,m/s2,Sensor Reading
+4,Acceleration Y,4,FLOAT32,m/s2,Sensor Reading
+4,Acceleration Z,4,FLOAT32,m/s2,Sensor Reading
+5,Angle X,4,FLOAT32,°,Sensor Reading
+5,Angle Y,4,FLOAT32,°,Sensor Reading
+5,Angle Z,4,FLOAT32,°,Sensor Reading
+11.teamId, 
+12.packetNumber++,
+13.temperature
+14.batteryVoltage,
+15.gpsTime,
+16.gpsLat,
+17.gpsLon,
+18.gpsAlt,
+19.gpsSats,
+20.flightSoftwareStatus
