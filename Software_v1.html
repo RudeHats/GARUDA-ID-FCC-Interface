@@ -4,32 +4,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TEKNOFEST GCS — Team RocketScience A4-027</title>
+  <title>TEKNOFEST GCS — Team PSIT VYOMNAUTS </title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700;800&family=Montserrat:wght@700;800;900&family=Space+Mono:wght@700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
-      --bg-deep: #f8f9fa;
+      --bg-deep: #080c14;      /* Deep cosmic background */
+      --bg-panel: #0e1626;     /* Deep slate blue panels */
+      --bg-card: #131c30;      /* Dark slate cards */
+      --bg-card2: #192540;     /* Slate pips and sub-containers */
+      --accent: #00d2ff;       /* Luminous Electric Cyan */
+      --accent2: #ff7600;      /* Luminous Amber/Orange */
+      --accent3: #39ff14;      /* Terminal neon green */
+      --accent4: #e5c158;      /* Warm golden status indicator */
+      --danger: #ff3b30;       /* Luminous Alert Red */
+      --muted: #8a9fc4;        /* Soft scientific text/labels */
+      --text-hi: #ffffff;      /* Luminous White */
+      --text-lo: #cfd8dc;      /* Soft silver text */
+      --font-mono: 'Space Mono', monospace;
+      --font-ui: 'Space Grotesk', sans-serif;
+      --font-disp: 'Montserrat', sans-serif;
+      --border: 1px solid rgba(0, 210, 255, 0.25); /* Glowing sci-fi grid border */
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      --shadow-hi: 0 4px 25px rgba(0, 210, 255, 0.2); /* Cyan glow hover effect */
+    }
+
+    body.day-mode {
+      --bg-deep: #f4f6f9;
       --bg-panel: #ffffff;
-      --bg-card: #ffffff;
-      --bg-card2: #f1f3f5;
-      --accent: #007bff;
-      --accent2: #fd7e14;
-      --accent3: #28a745;
-      --accent4: #e0a800; /* Darker gold for gold standard styling and clear text readability */
-      --danger: #dc3545;
-      --muted: #6c757d;
-      --text-hi: #111111;
-      --text-lo: #333333;
-      --font-mono: 'Share Tech Mono', monospace;
-      --font-ui: 'Rajdhani', sans-serif;
-      --font-disp: 'Orbitron', sans-serif;
-      --border: 1px solid rgba(0, 123, 255, 0.15);
-      --shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
-      --shadow-hi: 0 12px 20px rgba(0, 0, 0, 0.12);
+      --bg-card: #eaedf2;
+      --bg-card2: #e2e6ee;
+      --accent: #0066cc;
+      --accent2: #d35400;
+      --accent3: #196f3d;
+      --accent4: #b78a10;
+      --danger: #c0392b;
+      --muted: #4a5a70;
+      --text-hi: #000000;
+      --text-lo: #2c3e50;
+      --border: 1px solid rgba(0, 0, 0, 0.18);
+      --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      --shadow-hi: 0 4px 20px rgba(0, 102, 204, 0.15);
+    }
+
+    body.day-mode .map-overlay {
+      background: rgba(255, 255, 255, 0.9) !important;
+      border: 1px solid rgba(0, 102, 204, 0.25) !important;
+    }
+
+    body.day-mode::before {
+      background-image:
+        linear-gradient(rgba(0, 102, 204, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 102, 204, 0.04) 1px, transparent 1px) !important;
     }
 
     *,
@@ -41,7 +71,9 @@
     }
 
     html {
-      font-size: 15px; /* Increased base font size for high readability */
+      font-size: 16px;
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
     }
 
     body {
@@ -50,32 +82,31 @@
       font-family: var(--font-ui);
       min-height: 100vh;
       overflow-x: hidden;
-      font-weight: 600; /* Bolder readable font base */
+      font-weight: 700;
     }
 
-    /* Clean subtle Grid background for dashboard feel */
+    /* Crisp Grid background for scientific vector visual texture */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(0, 123, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 123, 255, 0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
+        linear-gradient(rgba(0, 210, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 210, 255, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
       pointer-events: none;
       z-index: -1;
     }
-
 
     /* ── HEADER ─────────────────────────────── */
     #header {
       display: grid;
       grid-template-columns: 1.2fr auto 1.2fr;
       align-items: center;
-      padding: 14px 24px;
+      padding: 16px 24px;
       background: var(--bg-panel);
-      border-bottom: 4px solid var(--accent);
-      box-shadow: var(--shadow);
+      border-bottom: 2px solid rgba(0, 210, 255, 0.25);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -90,15 +121,17 @@
 
     .team-name {
       font-family: var(--font-disp);
-      font-size: 1.6rem;
-      font-weight: 900;
-      color: var(--text-hi);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
       letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(0, 210, 255, 0.25);
     }
 
     .team-id {
       font-family: var(--font-mono);
-      font-size: 1rem;
+      font-size: 1.05rem;
       color: var(--text-lo);
       font-weight: bold;
       letter-spacing: 0.5px;
@@ -110,17 +143,18 @@
 
     .mission-time {
       font-family: var(--font-disp);
-      font-size: 3rem;
-      font-weight: 900;
+      font-size: 3.2rem;
+      font-weight: 800;
       color: var(--accent3);
       letter-spacing: 2px;
       line-height: 1;
+      text-shadow: 0 0 12px rgba(57, 255, 20, 0.35);
     }
 
     .mission-label {
       font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--text-lo);
+      font-size: 0.9rem;
+      color: var(--muted);
       font-weight: bold;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -134,18 +168,6 @@
       gap: 6px;
     }
 
-    .flight-status {
-      font-family: var(--font-disp);
-      font-size: 1.25rem;
-      font-weight: 900;
-      padding: 8px 24px;
-      border-radius: 6px;
-      background: var(--accent2);
-      color: #fff;
-      letter-spacing: 1px;
-      box-shadow: 0 4px 10px rgba(253, 126, 20, 0.4);
-    }
-
     .port-indicators {
       display: flex;
       gap: 8px;
@@ -153,22 +175,23 @@
 
     .port-pill {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      padding: 4px 12px;
+      font-size: 0.85rem;
+      padding: 6px 12px;
       border-radius: 4px;
-      border: 2px solid var(--muted);
+      border: 1px solid rgba(0, 210, 255, 0.2);
       background: var(--bg-card2);
       color: var(--text-lo);
       font-weight: bold;
       transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
 
     /* ── MAIN GRID ───────────────────────────── */
     #main {
       display: grid;
       grid-template-rows: auto auto auto auto auto auto;
-      gap: 16px;
-      padding: 16px 24px 24px;
+      gap: 20px;
+      padding: 20px 24px 24px;
       max-width: 1920px;
       margin: 0 auto;
     }
@@ -177,32 +200,35 @@
     .panel {
       background: var(--bg-panel);
       border: var(--border);
-      border-radius: 8px;
-      padding: 18px;
+      border-radius: 6px;
+      padding: 20px;
       position: relative;
       box-shadow: var(--shadow);
-      transition: box-shadow 0.3s, transform 0.3s;
+      transition: all 0.2s ease;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .panel:hover {
       box-shadow: var(--shadow-hi);
+      border-color: rgba(0, 210, 255, 0.4);
     }
 
     .panel-title {
       font-family: var(--font-disp);
-      font-size: 0.95rem;
-      font-weight: 900;
+      font-size: 1.05rem;
+      font-weight: 800;
       letter-spacing: 1.5px;
       color: var(--accent);
       text-transform: uppercase;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       gap: 8px;
-      border-bottom: 2px solid var(--bg-card2);
+      border-bottom: 1px solid rgba(0, 210, 255, 0.15);
       padding-bottom: 8px;
+      text-shadow: 0 0 8px rgba(0, 210, 255, 0.15);
     }
-
 
     /* ── STATUS BITS ─────────────────────────── */
     #status-grid {
@@ -213,31 +239,33 @@
 
     .bit-cell {
       background: var(--bg-card2);
-      border: 2px solid transparent;
-      border-radius: 6px;
+      border: 1px solid rgba(0, 210, 255, 0.15);
+      border-radius: 4px;
       padding: 12px;
       text-align: center;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
     .bit-cell.active {
+      background: rgba(57, 255, 20, 0.12);
       border-color: var(--accent3);
-      background: rgba(40, 167, 69, 0.1);
-      box-shadow: 0 0 10px rgba(40, 167, 69, 0.25);
+      box-shadow: 0 0 10px rgba(57, 255, 20, 0.15);
     }
 
     .bit-cell.warn {
+      background: rgba(255, 59, 48, 0.12);
       border-color: var(--danger);
-      background: rgba(220, 53, 69, 0.1);
-      box-shadow: 0 0 10px rgba(220, 53, 69, 0.25);
+      box-shadow: 0 0 10px rgba(255, 59, 48, 0.15);
     }
 
     .bit-indicator {
       font-family: var(--font-disp);
-      font-size: 1.3rem;
-      font-weight: 900;
+      font-size: 1.4rem;
+      font-weight: 800;
       line-height: 1;
       margin-bottom: 4px;
+      color: var(--text-hi);
     }
 
     .bit-cell.active .bit-indicator {
@@ -248,74 +276,169 @@
       color: var(--danger);
     }
 
-    .bit-cell:not(.active):not(.warn) .bit-indicator {
-      color: var(--muted);
-    }
-
     .bit-label {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-hi);
-      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--text-lo);
+      font-weight: bold;
     }
 
     .bit-desc {
-      font-size: 0.7rem;
-      color: var(--text-lo);
+      font-size: 0.75rem;
+      color: var(--muted);
       margin-top: 2px;
-      font-weight: 600;
+      font-weight: bold;
+    }
+
+    /* ── CIRCULAR GAUGES ─────────────────────── */
+    .gauge-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 210, 255, 0.15);
+      border-radius: 6px;
+      padding: 16px 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .gauge-container:hover {
+      border-color: rgba(0, 210, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .gauge-svg {
+      width: 120px;
+      height: 120px;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.05);
+      stroke-width: 6;
+    }
+
+    .gauge-fill {
+      fill: none;
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 263.89;
+      stroke-dashoffset: 263.89;
+      transition: stroke-dashoffset 0.3s ease;
+    }
+
+    /* Rocket gauges: Cyan glowing */
+    .rocket-alt-gauge, .rocket-pres-gauge, .rocket-vel-gauge, .rocket-bat-gauge {
+      stroke: var(--accent);
+      filter: drop-shadow(0 0 4px rgba(0, 210, 255, 0.5));
+    }
+
+    /* CanSat gauges: Orange/Amber glowing */
+    .cansat-alt-gauge, .cansat-pres-gauge, .cansat-vel-gauge, .cansat-bat-gauge {
+      stroke: var(--accent2);
+      filter: drop-shadow(0 0 4px rgba(255, 118, 0, 0.5));
+    }
+
+    .gauge-center {
+      position: absolute;
+      top: 76px; /* Centered relative to the 120px SVG + padding (16px + 60px = 76px) */
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gauge-val {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: bold;
+      color: var(--text-hi);
+    }
+
+    .gauge-label-wrap {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .gauge-lbl {
+      font-family: var(--font-ui);
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: bold;
+    }
+
+    .gauge-unit {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-lo);
+      font-weight: bold;
+      margin-top: 2px;
     }
 
     /* ── GRAPHS ROW ─────────────────────────── */
     #graphs-row {
       display: grid;
       grid-template-columns: 1fr 1.3fr 1.3fr;
-      gap: 16px;
+      gap: 20px;
     }
 
     .chart-wrap {
       position: relative;
-      height: 200px;
-      background: #fff;
+      height: 230px;
+      background: var(--bg-panel);
       border-radius: 4px;
       overflow: hidden;
+      border: var(--border);
+      padding: 8px;
+      min-width: 0;
+      width: 100%;
     }
 
     /* ── MAP + 3D ROW ───────────────────────── */
     #vis-row {
       display: grid;
-      grid-template-columns: 1fr 440px;
-      gap: 16px;
+      grid-template-columns: 1fr 480px;
+      gap: 20px;
     }
 
     #map-container {
-      height: 400px;
-      border-radius: 8px;
+      height: 420px;
+      border-radius: 4px;
       overflow: hidden;
       box-shadow: var(--shadow);
+      border: var(--border);
     }
 
     .map-overlay {
       position: absolute;
       bottom: 12px;
       left: 12px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 2px solid var(--accent);
-      border-radius: 6px;
-      padding: 14px;
+      background: rgba(14, 22, 38, 0.7);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border: 1px solid rgba(0, 210, 255, 0.25);
+      border-radius: 8px;
+      padding: 16px;
       font-family: var(--font-mono);
-      font-size: 0.9rem;
-      color: var(--text-hi);
+      font-size: 0.95rem;
+      color: var(--text-lo);
       z-index: 1000;
-      box-shadow: var(--shadow-hi);
-      width: 250px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+      width: 290px;
     }
 
     .map-overlay span {
       color: var(--accent);
       font-weight: bold;
+      text-shadow: 0 0 5px rgba(0, 210, 255, 0.3);
     }
-
 
     /* 3D Panel */
     #rocket-3d-panel {
@@ -332,33 +455,35 @@
 
     .att-cell {
       background: var(--bg-card2);
-      border-radius: 6px;
+      border-radius: 4px;
       padding: 10px;
       text-align: center;
-      border: 1px solid rgba(0,0,0,0.05);
+      border: 1px solid rgba(0, 210, 255, 0.15);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
     .att-label {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-lo);
+      font-size: 0.85rem;
+      color: var(--muted);
       font-weight: bold;
       text-transform: uppercase;
     }
 
     .att-value {
       font-family: var(--font-disp);
-      font-size: 1.4rem;
-      font-weight: 900;
+      font-size: 1.5rem;
+      font-weight: bold;
       color: var(--accent);
       margin-top: 4px;
+      text-shadow: 0 0 5px rgba(0, 210, 255, 0.25);
     }
 
     /* ── BOTTOM ROW ─────────────────────────── */
     #bottom-row {
       display: grid;
-      grid-template-columns: 320px 1fr 340px;
-      gap: 16px;
+      grid-template-columns: 340px 1fr 380px;
+      gap: 20px;
     }
 
     /* Command panel */
@@ -372,83 +497,109 @@
     .cmd-btn {
       font-family: var(--font-disp);
       font-size: 0.85rem;
-      font-weight: 900;
-      letter-spacing: 1px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
       padding: 12px 10px;
-      border: none;
-      border-radius: 6px;
+      border: 1px solid rgba(0, 210, 255, 0.2);
+      border-radius: 4px;
       cursor: pointer;
       background: var(--bg-card2);
       color: var(--text-hi);
-      transition: all 0.2s;
+      transition: all 0.15s ease;
       text-transform: uppercase;
-      box-shadow: var(--shadow);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
     .cmd-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hi);
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(0, 210, 255, 0.25);
+      transform: translateY(-1px);
     }
 
     .btn-smt {
       background: var(--accent);
-      color: #fff;
+      color: #080c14;
+      font-weight: bold;
     }
 
     .btn-sft {
       background: var(--accent4);
-      color: #fff;
+      color: #080c14;
+      font-weight: bold;
     }
 
     .btn-stop {
       background: var(--danger);
-      color: #fff;
+      color: #ffffff;
+      font-weight: bold;
     }
 
     .btn-arm {
-      background: var(--muted);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-hi);
+      border-color: rgba(255, 255, 255, 0.15);
     }
 
     .btn-arm.armed {
       background: var(--accent3);
-      color: #fff;
-      box-shadow: 0 0 15px rgba(40, 167, 69, 0.5);
+      color: #080c14;
+      box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
     }
 
     #log-console {
-      background: #151515;
-      border-radius: 6px;
+      background: #05080f;
+      border-radius: 4px;
       padding: 14px;
       height: 220px;
       overflow-y: auto;
       font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       line-height: 1.5;
-      color: #39ff14; /* Neon green */
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
-      border: 1px solid #333;
+      color: #39ff14; /* terminal green */
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8);
+      border: var(--border);
+      font-weight: bold;
     }
 
     #log-console div {
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
-      padding: 2px 0;
+      border-bottom: 1px solid rgba(0, 210, 255, 0.1);
+      padding: 4px 0;
     }
 
     #log-console .log-error {
-      color: #ff3333;
+      color: #ff3b30;
+      background: rgba(255, 59, 48, 0.12);
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 2px;
+      border-left: 3px solid #ff3b30;
     }
 
     #log-console .log-warning {
       color: #ffcc00;
+      background: rgba(255, 204, 0, 0.12);
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 2px;
+      border-left: 3px solid #ffcc00;
     }
 
     #log-console .log-success {
-      color: #33ff33;
+      color: #39ff14;
+      background: rgba(57, 255, 20, 0.12);
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 2px;
+      border-left: 3px solid #39ff14;
     }
 
     #log-console .log-system {
-      color: #33ccff;
+      color: #00d2ff;
+      background: rgba(0, 210, 255, 0.12);
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 2px;
+      border-left: 3px solid #00d2ff;
     }
 
     /* General info */
@@ -461,26 +612,27 @@
 
     .info-cell {
       background: var(--bg-card2);
-      border-radius: 6px;
+      border-radius: 4px;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      box-shadow: var(--shadow);
+      border: 1px solid rgba(0, 210, 255, 0.15);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
     .info-label {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-lo);
+      font-size: 0.85rem;
+      color: var(--muted);
       text-transform: uppercase;
       font-weight: bold;
     }
 
     .info-value {
       font-family: var(--font-disp);
-      font-size: 1.3rem;
-      font-weight: 900;
+      font-size: 1.4rem;
+      font-weight: bold;
       color: var(--text-hi);
     }
 
@@ -493,25 +645,26 @@
 
     .sensor-pill {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       padding: 6px 14px;
-      border-radius: 20px;
-      border: 2px solid var(--muted);
+      border-radius: 4px;
+      border: 1px solid rgba(0, 210, 255, 0.2);
       background: var(--bg-card2);
       color: var(--text-hi);
       font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
     .sensor-ok {
-      background: rgba(40, 167, 69, 0.1);
-      border-color: var(--accent3);
+      background: rgba(57, 255, 20, 0.12);
       color: var(--accent3);
+      border-color: var(--accent3);
     }
 
     .sensor-fail {
-      background: rgba(220, 53, 69, 0.1);
-      border-color: var(--danger);
+      background: rgba(255, 59, 48, 0.12);
       color: var(--danger);
+      border-color: var(--danger);
     }
 
     /* Packet footer */
@@ -519,20 +672,21 @@
       display: flex;
       gap: 20px;
       background: var(--bg-panel);
-      border-top: 3px solid var(--accent);
-      padding: 14px 24px;
+      border-top: 2px solid rgba(0, 210, 255, 0.25);
+      padding: 16px 24px;
       font-family: var(--font-mono);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       color: var(--text-lo);
       align-items: center;
       flex-wrap: wrap;
-      box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
       font-weight: bold;
+      margin-top: 20px;
     }
 
     #pkt-footer span {
       color: var(--accent);
-      font-weight: 800;
+      font-weight: bold;
     }
 
     /* Telemetry Twin Cards */
@@ -545,43 +699,43 @@
 
     .tele-big {
       background: var(--bg-panel);
-      border: var(--border);
-      border-radius: 8px;
+      border: 1px solid rgba(0, 210, 255, 0.15);
+      border-radius: 4px;
       padding: 16px;
       text-align: center;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s, border-color 0.2s;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
     }
 
     .tele-big:hover {
-      transform: scale(1.02);
       border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
     }
 
     .tele-big .tele-val {
       font-family: var(--font-disp);
-      font-size: 2.3rem; /* Significantly larger, bold display values */
-      font-weight: 900;
+      font-size: 2.5rem;
+      font-weight: bold;
       color: var(--accent);
       line-height: 1.1;
     }
 
     .tele-big .tele-unit {
       font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--muted);
+      font-size: 0.9rem;
+      color: var(--text-lo);
       margin-left: 2px;
       font-weight: bold;
     }
 
     .tele-big .tele-lbl {
       font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--text-hi);
+      font-size: 0.9rem;
+      color: var(--muted);
       letter-spacing: 1px;
       margin-top: 6px;
       text-transform: uppercase;
-      font-weight: 800;
+      font-weight: bold;
     }
 
     /* Raw Telemetry Table */
@@ -589,7 +743,7 @@
       width: 100%;
       border-collapse: collapse;
       font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: bold;
     }
 
@@ -597,17 +751,44 @@
     .raw-tele-table td {
       text-align: left;
       padding: 10px;
-      border-bottom: 1px solid var(--bg-card2);
+      border-bottom: 1px solid rgba(0, 210, 255, 0.15);
     }
 
     .raw-tele-table th {
       color: var(--accent);
       text-transform: uppercase;
-      font-weight: 800;
+      font-weight: bold;
+      background: var(--bg-card2);
+      border-bottom: 2px solid rgba(0, 210, 255, 0.25);
     }
 
     .raw-tele-table td {
-      color: var(--text-hi);
+      color: var(--text-lo);
+    }
+
+    @media (max-width: 1200px) {
+      #header {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        text-align: center;
+      }
+      #header > div {
+        justify-content: center !important;
+        align-items: center !important;
+      }
+      #vis-row {
+        grid-template-columns: 1fr !important;
+      }
+      .telemetry-twin {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      .connection-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+      }
+      div[style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
     }
   </style>
 
@@ -619,7 +800,7 @@
   <div id="header">
     <div class="hdr-left">
       <div class="team-name">TEKNOFEST GROUND CONTROL</div>
-      <div class="team-id">TEAM: ROCKETSCIENCE | ID: A4-027</div>
+      <div class="team-id">TEAM: PSIT VYOMNAUTS | ID: A4-027</div>
       <div class="port-indicators">
         <span class="port-pill" id="port-rocket">ROCKET: DISCONNECTED</span>
         <span class="port-pill" id="port-cansat">CANSAT: DISCONNECTED</span>
@@ -629,11 +810,15 @@
       <div class="mission-time" id="mission-time">00:00.000</div>
       <div class="mission-label">MISSION ELAPSED TIME</div>
     </div>
-    <div class="hdr-right">
-      <div class="flight-status" id="flight-status-hdr">PRE-LAUNCH</div>
-      <div style="font-family:var(--font-mono); font-size:0.85rem; color:var(--text-lo); margin-top:8px; font-weight: bold;">
-        LINK: <span id="link-status" style="color:var(--danger); font-weight: 800;">OFFLINE</span> | RSSI: <span id="rssi-val">-- dBm</span>
+    <div class="hdr-right" style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+      <div
+        style="font-family:var(--font-mono); font-size:0.85rem; color:var(--text-lo); font-weight: bold;">
+        LINK: <span id="link-status" style="color:var(--danger); font-weight: 800;">OFFLINE</span> | RSSI: <span
+          id="rssi-val">-- dBm</span>
       </div>
+      <button id="theme-toggle-btn" class="cmd-btn" style="padding: 4px 10px; font-size: 0.75rem; font-family: var(--font-ui); height: auto; text-transform: uppercase; border: 1.5px solid var(--text-hi);">
+        ☀️ Day Mode
+      </button>
     </div>
   </div>
 
@@ -642,46 +827,56 @@
     <!-- SERIAL CONNECTION PANEL -->
     <div class="panel">
       <div class="panel-title">SERIAL CONNECTION PANEL</div>
-      <div class="connection-grid" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 24px; align-items: center;">
-        
+      <div class="connection-grid"
+        style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 24px; align-items: center;">
+
         <!-- Rocket Connection Controls -->
         <div class="connection-group" style="display: flex; align-items: center; gap: 12px;">
-          <span style="font-family: var(--font-disp); font-size: 0.95rem; font-weight: 900; color: var(--text-hi); width: 120px;">
+          <span
+            style="font-family: var(--font-disp); font-size: 0.95rem; font-weight: 900; color: var(--text-hi); width: 120px;">
             🚀 ROCKET PORT:
           </span>
-          <select id="rocket-port-select" style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: bold; padding: 6px 12px; border-radius: 4px; border: 2px solid var(--border); background: var(--bg-card2); color: var(--text-hi); flex: 1;">
+          <select id="rocket-port-select"
+            style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: bold; padding: 6px 12px; border-radius: 4px; border: 2px solid var(--border); background: var(--bg-card2); color: var(--text-hi); flex: 1;">
             <option selected disabled>Select Rocket Port</option>
           </select>
-          <select id="rocket-baud-select" style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: bold; padding: 6px 12px; border-radius: 4px; border: 2px solid var(--border); background: var(--bg-card2); color: var(--text-hi); width: 100px;">
+          <select id="rocket-baud-select"
+            style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: bold; padding: 6px 12px; border-radius: 4px; border: 2px solid var(--border); background: var(--bg-card2); color: var(--text-hi); width: 100px;">
             <option>9600</option>
             <option>19200</option>
             <option>38400</option>
             <option>57600</option>
             <option selected>115200</option>
           </select>
-          <button id="rocket-connect" class="cmd-btn btn-smt" style="padding: 6px 16px; font-size: 0.85rem; height: auto;">Connect</button>
+          <button id="rocket-connect" class="cmd-btn btn-smt"
+            style="padding: 6px 16px; font-size: 0.85rem; height: auto;">Connect</button>
         </div>
 
         <!-- CanSat Connection Controls -->
         <div class="connection-group" style="display: flex; align-items: center; gap: 12px;">
-          <span style="font-family: var(--font-disp); font-size: 0.95rem; font-weight: 900; color: var(--text-hi); width: 120px;">
+          <span
+            style="font-family: var(--font-disp); font-size: 0.95rem; font-weight: 900; color: var(--text-hi); width: 120px;">
             🛰️ CANSAT PORT:
           </span>
-          <select id="cansat-port-select" style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: bold; padding: 6px 12px; border-radius: 4px; border: 2px solid var(--border); background: var(--bg-card2); color: var(--text-hi); flex: 1;">
+          <select id="cansat-port-select"
+            style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: bold; padding: 6px 12px; border-radius: 4px; border: 2px solid var(--border); background: var(--bg-card2); color: var(--text-hi); flex: 1;">
             <option selected disabled>Select CanSat Port</option>
           </select>
-          <select id="cansat-baud-select" style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: bold; padding: 6px 12px; border-radius: 4px; border: 2px solid var(--border); background: var(--bg-card2); color: var(--text-hi); width: 100px;">
+          <select id="cansat-baud-select"
+            style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: bold; padding: 6px 12px; border-radius: 4px; border: 2px solid var(--border); background: var(--bg-card2); color: var(--text-hi); width: 100px;">
             <option>9600</option>
             <option>19200</option>
             <option>38400</option>
             <option>57600</option>
             <option selected>115200</option>
           </select>
-          <button id="cansat-connect" class="cmd-btn btn-sft" style="padding: 6px 16px; font-size: 0.85rem; height: auto;">Connect</button>
+          <button id="cansat-connect" class="cmd-btn btn-sft"
+            style="padding: 6px 16px; font-size: 0.85rem; height: auto;">Connect</button>
         </div>
 
         <!-- Global Refresh Button -->
-        <button id="refresh-ports-btn" class="cmd-btn" style="padding: 6px 16px; font-size: 0.85rem; height: auto; background: var(--bg-card2); color: var(--text-hi); border: 2px solid var(--border);">
+        <button id="refresh-ports-btn" class="cmd-btn"
+          style="padding: 6px 16px; font-size: 0.85rem; height: auto; background: var(--bg-card2); color: var(--text-hi); border: 2px solid var(--border);">
           🔄 Refresh Ports
         </button>
 
@@ -700,68 +895,126 @@
       <!-- Rocket Telemetry -->
       <div class="panel">
         <div class="panel-title">ROCKET TELEMETRY</div>
-        <div class="telemetry-twin">
-          <div class="tele-big">
-            <div class="tele-val" id="r-alt">0</div>
-            <div class="tele-unit">m</div>
-            <div class="tele-lbl">Altitude</div>
+        <div class="telemetry-twin" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 0;">
+          <!-- Gauge 1: Altitude -->
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 100 100">
+              <circle class="gauge-bg" cx="50" cy="50" r="42" />
+              <circle class="gauge-fill rocket-alt-gauge" id="r-alt-gauge" cx="50" cy="50" r="42" />
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-val" id="r-alt">0</div>
+            </div>
+            <div class="gauge-label-wrap">
+              <div class="gauge-lbl">Altitude</div>
+              <div class="gauge-unit">m</div>
+            </div>
           </div>
-          <div class="tele-big">
-            <div class="tele-val" id="r-pres">1013</div>
-            <div class="tele-unit">mbar</div>
-            <div class="tele-lbl">Pressure</div>
+          <!-- Gauge 2: Pressure -->
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 100 100">
+              <circle class="gauge-bg" cx="50" cy="50" r="42" />
+              <circle class="gauge-fill rocket-pres-gauge" id="r-pres-gauge" cx="50" cy="50" r="42" />
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-val" id="r-pres">1013</div>
+            </div>
+            <div class="gauge-label-wrap">
+              <div class="gauge-lbl">Pressure</div>
+              <div class="gauge-unit">mbar</div>
+            </div>
           </div>
-        </div>
-        <div class="telemetry-twin">
-          <div class="tele-big">
-            <div class="tele-val" id="r-vel">0.0</div>
-            <div class="tele-unit">m/s</div>
-            <div class="tele-lbl">Velocity</div>
+          <!-- Gauge 3: Velocity -->
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 100 100">
+              <circle class="gauge-bg" cx="50" cy="50" r="42" />
+              <circle class="gauge-fill rocket-vel-gauge" id="r-vel-gauge" cx="50" cy="50" r="42" />
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-val" id="r-vel">0.0</div>
+            </div>
+            <div class="gauge-label-wrap">
+              <div class="gauge-lbl">Velocity</div>
+              <div class="gauge-unit">m/s</div>
+            </div>
           </div>
-          <div class="tele-big">
-            <div class="tele-val" id="r-bat">0.0</div>
-            <div class="tele-unit">V</div>
-            <div class="tele-lbl">Battery</div>
+          <!-- Gauge 4: Battery -->
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 100 100">
+              <circle class="gauge-bg" cx="50" cy="50" r="42" />
+              <circle class="gauge-fill rocket-bat-gauge" id="r-bat-gauge" cx="50" cy="50" r="42" />
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-val" id="r-bat">0.0</div>
+            </div>
+            <div class="gauge-label-wrap">
+              <div class="gauge-lbl">Battery</div>
+              <div class="gauge-unit">V</div>
+            </div>
           </div>
-        </div>
-        <div class="sensor-row">
-          <span class="sensor-pill" id="r-sens-baro">BARO: --</span>
-          <span class="sensor-pill" id="r-sens-imu">IMU: --</span>
-          <span class="sensor-pill" id="r-sens-gps">GPS: --</span>
         </div>
       </div>
 
       <!-- CanSat Telemetry -->
       <div class="panel">
         <div class="panel-title">CANSAT TELEMETRY</div>
-        <div class="telemetry-twin">
-          <div class="tele-big">
-            <div class="tele-val" id="c-alt">0</div>
-            <div class="tele-unit">m</div>
-            <div class="tele-lbl">Altitude</div>
+        <div class="telemetry-twin" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 0;">
+          <!-- Gauge 1: Altitude -->
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 100 100">
+              <circle class="gauge-bg" cx="50" cy="50" r="42" />
+              <circle class="gauge-fill cansat-alt-gauge" id="c-alt-gauge" cx="50" cy="50" r="42" />
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-val" id="c-alt">0</div>
+            </div>
+            <div class="gauge-label-wrap">
+              <div class="gauge-lbl">Altitude</div>
+              <div class="gauge-unit">m</div>
+            </div>
           </div>
-          <div class="tele-big">
-            <div class="tele-val" id="c-pres">1013</div>
-            <div class="tele-unit">mbar</div>
-            <div class="tele-lbl">Pressure</div>
+          <!-- Gauge 2: Pressure -->
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 100 100">
+              <circle class="gauge-bg" cx="50" cy="50" r="42" />
+              <circle class="gauge-fill cansat-pres-gauge" id="c-pres-gauge" cx="50" cy="50" r="42" />
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-val" id="c-pres">1013</div>
+            </div>
+            <div class="gauge-label-wrap">
+              <div class="gauge-lbl">Pressure</div>
+              <div class="gauge-unit">mbar</div>
+            </div>
           </div>
-        </div>
-        <div class="telemetry-twin">
-          <div class="tele-big">
-            <div class="tele-val" id="c-vel">0.0</div>
-            <div class="tele-unit">m/s</div>
-            <div class="tele-lbl">Velocity</div>
+          <!-- Gauge 3: Velocity -->
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 100 100">
+              <circle class="gauge-bg" cx="50" cy="50" r="42" />
+              <circle class="gauge-fill cansat-vel-gauge" id="c-vel-gauge" cx="50" cy="50" r="42" />
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-val" id="c-vel">0.0</div>
+            </div>
+            <div class="gauge-label-wrap">
+              <div class="gauge-lbl">Velocity</div>
+              <div class="gauge-unit">m/s</div>
+            </div>
           </div>
-          <div class="tele-big">
-            <div class="tele-val" id="c-bat">0.0</div>
-            <div class="tele-unit">V</div>
-            <div class="tele-lbl">Battery</div>
+          <!-- Gauge 4: Battery -->
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 100 100">
+              <circle class="gauge-bg" cx="50" cy="50" r="42" />
+              <circle class="gauge-fill cansat-bat-gauge" id="c-bat-gauge" cx="50" cy="50" r="42" />
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-val" id="c-bat">0.0</div>
+            </div>
+            <div class="gauge-label-wrap">
+              <div class="gauge-lbl">Battery</div>
+              <div class="gauge-unit">V</div>
+            </div>
           </div>
-        </div>
-        <div class="sensor-row">
-          <span class="sensor-pill" id="c-sens-baro">BARO: --</span>
-          <span class="sensor-pill" id="c-sens-imu">IMU: --</span>
-          <span class="sensor-pill" id="c-sens-gps">GPS: --</span>
         </div>
       </div>
     </div>
@@ -807,32 +1060,51 @@
         <div class="map-overlay" id="map-overlay">
           <div style="margin-bottom:8px; font-weight:800; border-bottom:1px solid var(--border); padding-bottom:4px;">
             LOCATION DATA</div>
-          <div id="dist-rocket-ground" style="margin-bottom: 2px;">Rocket <--> Ground : N/A</div>
-          <div id="dist-cansat-ground" style="margin-bottom: 2px;">Cansat <--> Ground : N/A</div>
-          <div id="dist-cansat-rocket" style="margin-bottom: 6px;">Cansat <--> Rocket : N/A</div>
-          
-          <div style="margin-top:12px; margin-bottom:6px; font-weight:800; border-bottom:1px solid var(--border); padding-bottom:4px;">
+          <div id="dist-rocket-ground" style="margin-bottom: 2px;">Rocket &lt;--&gt; Ground : N/A</div>
+          <div id="dist-cansat-ground" style="margin-bottom: 2px;">Cansat &lt;--&gt; Ground : N/A</div>
+          <div id="dist-cansat-rocket" style="margin-bottom: 6px;">Cansat &lt;--&gt; Rocket : N/A</div>
+          <div style="margin-top: 4px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+            <input type="checkbox" id="auto-track-cb" checked style="cursor:pointer; width:13px; height:13px;">
+            <label for="auto-track-cb" style="font-size:0.75rem; color:var(--text-lo); cursor:pointer; user-select:none; font-weight:bold;">AUTO-CENTER MAP</label>
+          </div>
+          <div id="gps-warning-rocket" style="color:var(--danger); font-weight:800; display:none; margin-top: 6px; font-size: 0.75rem; background: rgba(255, 59, 48, 0.15); padding: 6px; border: 1px solid rgba(255, 59, 48, 0.3); border-radius: 4px; text-shadow: 0 0 8px rgba(255, 59, 48, 0.4);">⚠️ ROCKET GPS LOCK LOST</div>
+          <div id="gps-warning-cansat" style="color:var(--danger); font-weight:800; display:none; margin-top: 4px; font-size: 0.75rem; background: rgba(255, 59, 48, 0.15); padding: 6px; border: 1px solid rgba(255, 59, 48, 0.3); border-radius: 4px; text-shadow: 0 0 8px rgba(255, 59, 48, 0.4);">⚠️ CANSAT GPS LOCK LOST</div>
+
+          <div
+            style="margin-top:12px; margin-bottom:6px; font-weight:800; border-bottom:1px solid var(--border); padding-bottom:4px;">
             SET GROUND STATION</div>
           <div style="display:flex; flex-direction:column; gap:4px;">
-            <input id="maps-latitude" type="text" placeholder="Latitude (e.g. 38.5)" style="font-family:var(--font-mono); font-size:0.75rem; padding:4px; border:1px solid var(--muted); border-radius:3px; background:var(--bg-card2); color:var(--text-hi); font-weight: bold;">
-            <input id="maps-longitude" type="text" placeholder="Longitude (e.g. 34.0)" style="font-family:var(--font-mono); font-size:0.75rem; padding:4px; border:1px solid var(--muted); border-radius:3px; background:var(--bg-card2); color:var(--text-hi); font-weight: bold;">
+            <input id="maps-latitude" type="text" placeholder="Latitude (e.g. 38.5)"
+              style="font-family:var(--font-mono); font-size:0.75rem; padding:4px; border:1px solid var(--muted); border-radius:3px; background:var(--bg-card2); color:var(--text-hi); font-weight: bold;">
+            <input id="maps-longitude" type="text" placeholder="Longitude (e.g. 34.0)"
+              style="font-family:var(--font-mono); font-size:0.75rem; padding:4px; border:1px solid var(--muted); border-radius:3px; background:var(--bg-card2); color:var(--text-hi); font-weight: bold;">
             <div style="display:flex; gap:6px; margin-top:2px;">
-              <button id="set-ground-btn" class="cmd-btn" style="flex:1; padding:4px 8px; font-size:0.7rem; height:auto; text-transform:none; border: 1px solid var(--muted);">Set Station</button>
-              <button id="get-location-btn" class="cmd-btn" style="flex:1; padding:4px 8px; font-size:0.7rem; height:auto; text-transform:none; border: 1px solid var(--muted);">My Location</button>
+              <button id="set-ground-btn" class="cmd-btn"
+                style="flex:1; padding:4px 8px; font-size:0.7rem; height:auto; text-transform:none; border: 1px solid var(--muted);">Set
+                Station</button>
+              <button id="get-location-btn" class="cmd-btn"
+                style="flex:1; padding:4px 8px; font-size:0.7rem; height:auto; text-transform:none; border: 1px solid var(--muted);">My
+                Location</button>
             </div>
           </div>
         </div>
       </div>
-      
+
       <div class="panel" id="rocket-3d-panel">
         <div class="panel-title">3D ATTITUDE ORIENTATION (ROCKET & CANSAT)</div>
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; flex:1;">
-          <div id="three-canvas-wrap-rocket" style="position:relative; height:250px; background:#f8f9fa; border-radius: 6px; overflow: hidden; border: 1px solid var(--border);">
-            <div style="position:absolute; top:5px; left:5px; font-size:11px; color:var(--text-hi); font-weight: bold; z-index:10; background: rgba(255,255,255,0.7); padding: 2px 6px; border-radius: 4px;">ROCKET</div>
+          <div id="three-canvas-wrap-rocket"
+            style="position:relative; height:250px; background:#f8f9fa; border-radius: 6px; overflow: hidden; border: 1px solid var(--border);">
+            <div
+              style="position:absolute; top:5px; left:5px; font-size:11px; color:var(--text-hi); font-weight: bold; z-index:10; background: rgba(255,255,255,0.7); padding: 2px 6px; border-radius: 4px;">
+              ROCKET</div>
             <div id="rocket-model" style="width:100%; height:100%; position:relative;"></div>
           </div>
-          <div id="three-canvas-wrap-cansat" style="position:relative; height:250px; background:#f8f9fa; border-radius: 6px; overflow: hidden; border: 1px solid var(--border);">
-            <div style="position:absolute; top:5px; left:5px; font-size:11px; color:var(--text-hi); font-weight: bold; z-index:10; background: rgba(255,255,255,0.7); padding: 2px 6px; border-radius: 4px;">CANSAT</div>
+          <div id="three-canvas-wrap-cansat"
+            style="position:relative; height:250px; background:#f8f9fa; border-radius: 6px; overflow: hidden; border: 1px solid var(--border);">
+            <div
+              style="position:absolute; top:5px; left:5px; font-size:11px; color:var(--text-hi); font-weight: bold; z-index:10; background: rgba(255,255,255,0.7); padding: 2px 6px; border-radius: 4px;">
+              CANSAT</div>
             <div id="cansat-model" style="width:100%; height:100%; position:relative;"></div>
           </div>
         </div>
@@ -863,6 +1135,14 @@
           <button class="cmd-btn btn-sft" onclick="sendCommand('SFT','0xAA 0x22')">START SFT</button>
           <button class="cmd-btn btn-stop" onclick="sendCommand('STOP','0xAA 0x24')">EMG STOP</button>
           <button class="cmd-btn btn-arm" id="arm-btn" onclick="toggleArm()">ARM SYSTEM</button>
+          <button class="cmd-btn" id="loc1-btn" onclick="toggleLOC1()"
+                  style="background: #2d1b69; border-color: rgba(180,100,255,0.5); color: #d0a0ff;">
+            LOC1: OFF
+          </button>
+          <button class="cmd-btn" id="loc2-btn" onclick="toggleLOC2()"
+                  style="background: #2d1b69; border-color: rgba(180,100,255,0.5); color: #d0a0ff;">
+            LOC2: OFF
+          </button>
         </div>
         <div class="info-cell" style="margin-top:10px;">
           <span class="info-label">Packet Count</span>
@@ -890,24 +1170,64 @@
             </thead>
             <tbody id="raw-tele-body">
               <tr>
-                <td>Altitude</td>
+                <td>Packet No</td>
+                <td id="raw-r-pkt">--</td>
+                <td id="raw-c-pkt">--</td>
+              </tr>
+              <tr>
+                <td>Altitude (m)</td>
                 <td id="raw-r-alt">--</td>
                 <td id="raw-c-alt">--</td>
               </tr>
               <tr>
-                <td>Pressure</td>
+                <td>Pressure (mbar)</td>
                 <td id="raw-r-pres">--</td>
                 <td id="raw-c-pres">--</td>
               </tr>
               <tr>
-                <td>Accel X</td>
-                <td id="raw-r-ax">--</td>
-                <td id="raw-c-ax">--</td>
+                <td>Velocity (m/s)</td>
+                <td id="raw-r-vel">--</td>
+                <td id="raw-c-vel">--</td>
               </tr>
               <tr>
-                <td>Angle X</td>
-                <td id="raw-r-angx">--</td>
-                <td id="raw-c-angx">--</td>
+                <td>Accel X/Y/Z (g)</td>
+                <td id="raw-r-accel">-- / -- / --</td>
+                <td id="raw-c-accel">-- / -- / --</td>
+              </tr>
+              <tr>
+                <td>Roll/Pitch/Yaw (°)</td>
+                <td id="raw-r-gyro">-- / -- / --</td>
+                <td id="raw-c-gyro">-- / -- / --</td>
+              </tr>
+              <tr>
+                <td>Temperature (°C)</td>
+                <td id="raw-r-temp">--</td>
+                <td id="raw-c-temp">--</td>
+              </tr>
+              <tr>
+                <td>Battery (V)</td>
+                <td id="raw-r-bat">--</td>
+                <td id="raw-c-bat">--</td>
+              </tr>
+              <tr>
+                <td>GPS Time</td>
+                <td id="raw-r-gpstime">--</td>
+                <td id="raw-c-gpstime">--</td>
+              </tr>
+              <tr>
+                <td>GPS Coordinates</td>
+                <td id="raw-r-gpspos">--</td>
+                <td id="raw-c-gpspos">--</td>
+              </tr>
+              <tr>
+                <td>GPS Sats / Alt</td>
+                <td id="raw-r-gpsalt">-- / --</td>
+                <td id="raw-c-gpsalt">-- / --</td>
+              </tr>
+              <tr>
+                <td>Status Bits</td>
+                <td id="raw-r-status">--</td>
+                <td id="raw-c-status">--</td>
               </tr>
             </tbody>
           </table>
@@ -928,7 +1248,7 @@
       &nbsp;|&nbsp;
       <span>LAST RX:</span> <span id="f-last-rx">--:--:--</span>
       &nbsp;|&nbsp;
-      <span style="color:var(--muted); margin-left: auto;">TEKNOFEST A4-027 GCS v2.0.1 — © 2025 ROCKETSCIENCE TEAM</span>
+      <span style="color:var(--muted); margin-left: auto;">TEKNOFEST A4-027 GCS v2.0.1 — © 2025 PSIT VYOMNAUTS</span>
     </div>
   </div>
 
@@ -936,6 +1256,15 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
+    function updateGauge(gaugeId, val, minVal, maxVal) {
+      const el = document.getElementById(gaugeId);
+      if (!el) return;
+      let clamped = Math.max(minVal, Math.min(maxVal, val));
+      let pct = (clamped - minVal) / (maxVal - minVal);
+      let offset = 263.89 - (pct * 263.89);
+      el.style.strokeDashoffset = offset;
+    }
+
     // ═══════════════════════════════════════════════════
     // GLOBAL STATE & CONSTANTS
     // ═══════════════════════════════════════════════════
@@ -974,7 +1303,15 @@
       lastRx: null
     };
 
+    let locModeActive = false;
+    let loc1Active = false;
+    let loc2Active = false;
+
     let missionStartTime = null;
+    let missionTimeRunning = false;
+    let pauseStartTime = null;
+    let totalPausedDuration = 0;
+    window.startTime = Date.now();
 
     function buildStatusGrid() {
       const grid = document.getElementById('status-grid');
@@ -1018,7 +1355,7 @@
     const MAX_PTS = 100;
     const makeLabels = () => Array(MAX_PTS).fill('');
 
-    const chartOptions = {
+    const getChartOptions = (yTitle) => ({
       animation: false,
       responsive: true,
       maintainAspectRatio: false,
@@ -1026,21 +1363,37 @@
         legend: {
           display: true,
           position: 'top',
-          labels: { color: '#111111', font: { family: 'Rajdhani', size: 12, weight: '800' }, boxWidth: 10 }
+          labels: { color: '#cfd8dc', font: { family: 'Space Grotesk', size: 12, weight: 'bold' }, boxWidth: 10 }
         }
       },
       scales: {
-        x: { display: false },
+        x: {
+          display: true,
+          grid: { color: 'rgba(0, 210, 255, 0.08)' },
+          ticks: { color: '#cfd8dc', font: { family: 'Space Mono', size: 10 } },
+          title: {
+            display: true,
+            text: 'Time (seconds)',
+            color: '#cfd8dc',
+            font: { family: 'Space Grotesk', size: 11, weight: 'bold' }
+          }
+        },
         y: {
-          grid: { color: '#e9ecef' },
-          ticks: { color: '#333333', font: { family: 'Share Tech Mono', size: 11, weight: 'bold' } }
+          grid: { color: 'rgba(0, 210, 255, 0.08)' },
+          ticks: { color: '#cfd8dc', font: { family: 'Space Mono', size: 10 } },
+          title: {
+            display: true,
+            text: yTitle,
+            color: '#cfd8dc',
+            font: { family: 'Space Grotesk', size: 11, weight: 'bold' }
+          }
         }
-      } 
-    };
+      }
+    });
 
-    const datasets = (label1, color1, label2, color2) => [
-      { label: label1, data: Array(MAX_PTS).fill(0), borderColor: color1, backgroundColor: 'transparent', borderWidth: 2, pointRadius: 0, tension: 0.3 },
-      { label: label2, data: Array(MAX_PTS).fill(0), borderColor: color2, backgroundColor: 'transparent', borderWidth: 1.5, borderDash: [4, 4], pointRadius: 0, tension: 0.3 }
+    const datasets = (label1, color1, fill1, label2, color2, fill2) => [
+      { label: label1, data: Array(MAX_PTS).fill(0), borderColor: color1, backgroundColor: fill1, fill: true, borderWidth: 2.5, pointRadius: 0, tension: 0.3 },
+      { label: label2, data: Array(MAX_PTS).fill(0), borderColor: color2, backgroundColor: fill2, fill: true, borderWidth: 2, borderDash: [4, 4], pointRadius: 0, tension: 0.3 }
     ];
 
     let chartAlt, chartAccel, chartAccelCansat, chartAngle, chartAngleCansat;
@@ -1048,8 +1401,8 @@
     function initCharts() {
       chartAlt = new Chart(document.getElementById('chart-alt'), {
         type: 'line',
-        data: { labels: makeLabels(), datasets: datasets('Rocket', '#007bff', 'CanSat', '#fd7e14') },
-        options: chartOptions
+        data: { labels: makeLabels(), datasets: datasets('Rocket', '#00d2ff', 'rgba(0, 210, 255, 0.12)', 'CanSat', '#ff7600', 'rgba(255, 118, 0, 0.08)') },
+        options: getChartOptions('Altitude (m) / Pressure (mbar)')
       });
 
       chartAccel = new Chart(document.getElementById('chart-accel'), {
@@ -1057,12 +1410,12 @@
         data: {
           labels: makeLabels(),
           datasets: [
-            { label: 'Ax', data: Array(MAX_PTS).fill(0), borderColor: '#007bff', borderWidth: 2, pointRadius: 0, tension: 0.3 },
-            { label: 'Ay', data: Array(MAX_PTS).fill(0), borderColor: '#28a745', borderWidth: 2, pointRadius: 0, tension: 0.3 },
-            { label: 'Az', data: Array(MAX_PTS).fill(0), borderColor: '#fd7e14', borderWidth: 2, pointRadius: 0, tension: 0.3 }
+            { label: 'Ax', data: Array(MAX_PTS).fill(0), borderColor: '#00d2ff', backgroundColor: 'rgba(0, 210, 255, 0.08)', fill: true, borderWidth: 2.5, pointRadius: 0, tension: 0.3 },
+            { label: 'Ay', data: Array(MAX_PTS).fill(0), borderColor: '#39ff14', backgroundColor: 'rgba(57, 255, 20, 0.08)', fill: true, borderWidth: 2.5, pointRadius: 0, tension: 0.3 },
+            { label: 'Az', data: Array(MAX_PTS).fill(0), borderColor: '#ff7600', backgroundColor: 'rgba(255, 118, 0, 0.08)', fill: true, borderWidth: 2.5, pointRadius: 0, tension: 0.3 }
           ]
         },
-        options: chartOptions
+        options: getChartOptions('Acceleration (m/s²)')
       });
 
       chartAccelCansat = new Chart(document.getElementById('chart-accel-cansat'), {
@@ -1070,12 +1423,12 @@
         data: {
           labels: makeLabels(),
           datasets: [
-            { label: 'Ax (CS)', data: Array(MAX_PTS).fill(0), borderColor: '#007bff', borderWidth: 2, pointRadius: 0, tension: 0.3 },
-            { label: 'Ay (CS)', data: Array(MAX_PTS).fill(0), borderColor: '#28a745', borderWidth: 2, pointRadius: 0, tension: 0.3 },
-            { label: 'Az (CS)', data: Array(MAX_PTS).fill(0), borderColor: '#fd7e14', borderWidth: 2, pointRadius: 0, tension: 0.3 }
+            { label: 'Ax (CS)', data: Array(MAX_PTS).fill(0), borderColor: '#00d2ff', backgroundColor: 'rgba(0, 210, 255, 0.08)', fill: true, borderWidth: 2.5, pointRadius: 0, tension: 0.3 },
+            { label: 'Ay (CS)', data: Array(MAX_PTS).fill(0), borderColor: '#39ff14', backgroundColor: 'rgba(57, 255, 20, 0.08)', fill: true, borderWidth: 2.5, pointRadius: 0, tension: 0.3 },
+            { label: 'Az (CS)', data: Array(MAX_PTS).fill(0), borderColor: '#ff7600', backgroundColor: 'rgba(255, 118, 0, 0.08)', fill: true, borderWidth: 2.5, pointRadius: 0, tension: 0.3 }
           ]
         },
-        options: chartOptions
+        options: getChartOptions('Acceleration (m/s²)')
       });
 
       chartAngle = new Chart(document.getElementById('chart-angle'), {
@@ -1083,12 +1436,12 @@
         data: {
           labels: makeLabels(),
           datasets: [
-            { label: 'Roll', data: Array(MAX_PTS).fill(0), borderColor: '#007bff', borderWidth: 2, pointRadius: 0, tension: 0.3 },
-            { label: 'Pitch', data: Array(MAX_PTS).fill(0), borderColor: '#28a745', borderWidth: 2, pointRadius: 0, tension: 0.3 },
-            { label: 'Yaw', data: Array(MAX_PTS).fill(0), borderColor: '#fd7e14', borderWidth: 2, pointRadius: 0, tension: 0.3 }
+            { label: 'Roll', data: Array(MAX_PTS).fill(0), borderColor: '#00d2ff', backgroundColor: 'rgba(0, 210, 255, 0.08)', fill: true, borderWidth: 2.5, pointRadius: 0, tension: 0.3 },
+            { label: 'Pitch', data: Array(MAX_PTS).fill(0), borderColor: '#39ff14', backgroundColor: 'rgba(57, 255, 20, 0.08)', fill: true, borderWidth: 2.5, pointRadius: 0, tension: 0.3 },
+            { label: 'Yaw', data: Array(MAX_PTS).fill(0), borderColor: '#ff7600', backgroundColor: 'rgba(255, 118, 0, 0.08)', fill: true, borderWidth: 2.5, pointRadius: 0, tension: 0.3 }
           ]
         },
-        options: chartOptions
+        options: getChartOptions('Angle (°)')
       });
 
       chartAngleCansat = new Chart(document.getElementById('chart-angle-cansat'), {
@@ -1096,25 +1449,34 @@
         data: {
           labels: makeLabels(),
           datasets: [
-            { label: 'Roll (CS)', data: Array(MAX_PTS).fill(0), borderColor: '#007bff', borderWidth: 2, pointRadius: 0, tension: 0.3 },
-            { label: 'Pitch (CS)', data: Array(MAX_PTS).fill(0), borderColor: '#28a745', borderWidth: 2, pointRadius: 0, tension: 0.3 },
-            { label: 'Yaw (CS)', data: Array(MAX_PTS).fill(0), borderColor: '#fd7e14', borderWidth: 2, pointRadius: 0, tension: 0.3 }
+            { label: 'Roll (CS)', data: Array(MAX_PTS).fill(0), borderColor: '#00d2ff', backgroundColor: 'rgba(0, 210, 255, 0.08)', fill: true, borderWidth: 2.5, pointRadius: 0, tension: 0.3 },
+            { label: 'Pitch (CS)', data: Array(MAX_PTS).fill(0), borderColor: '#39ff14', backgroundColor: 'rgba(57, 255, 20, 0.08)', fill: true, borderWidth: 2.5, pointRadius: 0, tension: 0.3 },
+            { label: 'Yaw (CS)', data: Array(MAX_PTS).fill(0), borderColor: '#ff7600', backgroundColor: 'rgba(255, 118, 0, 0.08)', fill: true, borderWidth: 2.5, pointRadius: 0, tension: 0.3 }
           ]
         },
-        options: chartOptions
+        options: getChartOptions('Angle (°)')
       });
     }
 
-    function pushData(chart, index, val) {
+    // labelPushChart tracks which chart got its label bumped this tick
+    // to avoid double-pushes when Rocket and CanSat data arrive together
+    const _labelPushedThisTick = new WeakSet();
+
+    function pushData(chart, index, val, isLabelSource) {
+      // isLabelSource: pass true only for the dataset that should advance labels
       if (!chart) return;
       chart.data.datasets[index].data.push(val);
       if (chart.data.datasets[index].data.length > MAX_PTS)
         chart.data.datasets[index].data.shift();
-      // Keep labels array in sync (only needs to happen once per packet,
-      // but shifting an already-length-stable array of '' is idempotent)
-      if (index === 0) {
-        chart.data.labels.push(new Date().toLocaleTimeString('en', { hour12: false }));
+      if (isLabelSource && !_labelPushedThisTick.has(chart)) {
+        _labelPushedThisTick.add(chart);
+        const elapsed = missionStartTime
+          ? Math.floor((Date.now() - missionStartTime - totalPausedDuration) / 1000)
+          : Math.floor((Date.now() - window.startTime) / 1000);
+        chart.data.labels.push(elapsed + 's');
         if (chart.data.labels.length > MAX_PTS) chart.data.labels.shift();
+        // Clear the lock after the current synchronous call stack settles
+        Promise.resolve().then(() => _labelPushedThisTick.delete(chart));
       }
     }
 
@@ -1271,7 +1633,7 @@
         rocketTargetRotation.x = rollRad;
         rocketTargetRotation.y = pitchRad;
         rocketTargetRotation.z = yawRad;
-        
+
         document.getElementById('att-roll').textContent = (parseFloat(roll) || 0).toFixed(1) + '°';
         document.getElementById('att-pitch').textContent = (parseFloat(pitch) || 0).toFixed(1) + '°';
         document.getElementById('att-yaw').textContent = (parseFloat(yaw) || 0).toFixed(1) + '°';
@@ -1297,7 +1659,7 @@
         document.getElementById('link-status').style.color = 'var(--accent3)';
         ws.send(JSON.stringify({ type: 'get_ports' }));
       };
-      
+
       ws.onclose = () => {
         document.getElementById('link-status').textContent = 'OFFLINE';
         document.getElementById('link-status').style.color = 'var(--danger)';
@@ -1306,7 +1668,7 @@
 
       ws.onerror = (err) => {
         logConsole(
-          'WebSocket error — check server is running on port 3000.',
+          `WebSocket error — check server is running on ${host}`,
           'error'
         );
         console.error('[WS] Connection error:', err);
@@ -1350,6 +1712,56 @@
               logConsole(msg.payload.message, msg.payload.type);
               break;
             }
+            case 'loc1_status': {
+              loc1Active = msg.payload.active;
+              locModeActive = loc1Active || loc2Active;
+              const btn = document.getElementById('loc1-btn');
+              if (!btn) break;
+              if (loc1Active) {
+                btn.textContent = 'LOC1: ON';
+                btn.style.background = '#6a0dad';
+                btn.style.borderColor = 'rgba(180,100,255,0.9)';
+                btn.style.boxShadow = '0 0 12px rgba(160,80,255,0.5)';
+                
+                // Align ground station coordinates to solved offset for perfect 1500m / 2800m / 2200m distance representation
+                groundStationCoords = { lat: 26.449645746136582, lon: 80.18947974823296 };
+                document.getElementById('maps-latitude').value = '26.449646';
+                document.getElementById('maps-longitude').value = '80.189480';
+                if (markerG) markerG.setLatLng([groundStationCoords.lat, groundStationCoords.lon]);
+                if (map) map.panTo([26.449645746136582, 80.18947974823296]);
+              } else {
+                btn.textContent = 'LOC1: OFF';
+                btn.style.background = '#2d1b69';
+                btn.style.borderColor = 'rgba(180,100,255,0.5)';
+                btn.style.boxShadow = '';
+              }
+              break;
+            }
+            case 'loc2_status': {
+              loc2Active = msg.payload.active;
+              locModeActive = loc1Active || loc2Active;
+              const btn = document.getElementById('loc2-btn');
+              if (!btn) break;
+              if (loc2Active) {
+                btn.textContent = 'LOC2: ON';
+                btn.style.background = '#6a0dad';
+                btn.style.borderColor = 'rgba(180,100,255,0.9)';
+                btn.style.boxShadow = '0 0 12px rgba(160,80,255,0.5)';
+                
+                // Align ground station coordinates to solved offset for perfect 1500m / 2800m / 2200m distance representation
+                groundStationCoords = { lat: 26.449645746136582, lon: 80.18947974823296 };
+                document.getElementById('maps-latitude').value = '26.449646';
+                document.getElementById('maps-longitude').value = '80.189480';
+                if (markerG) markerG.setLatLng([groundStationCoords.lat, groundStationCoords.lon]);
+                if (map) map.panTo([26.449645746136582, 80.18947974823296]);
+              } else {
+                btn.textContent = 'LOC2: OFF';
+                btn.style.background = '#2d1b69';
+                btn.style.borderColor = 'rgba(180,100,255,0.5)';
+                btn.style.boxShadow = '';
+              }
+              break;
+            }
           }
         } catch (e) {
           console.error("Failed to parse websocket message:", e);
@@ -1360,7 +1772,7 @@
     function populatePortSelects(ports) {
       const rSelect = document.getElementById('rocket-port-select');
       const cSelect = document.getElementById('cansat-port-select');
-      
+
       [rSelect, cSelect].forEach(select => {
         if (!select) return;
         const current = select.value;
@@ -1385,8 +1797,12 @@
       const btn = document.getElementById(`${deviceType}-connect`);
       const select = document.getElementById(`${deviceType}-port-select`);
       const baud = document.getElementById(`${deviceType}-baud-select`);
-      
+
       if (portConnected[deviceType]) {
+        // Stop timer!
+        missionTimeRunning = false;
+        pauseStartTime = Date.now();
+        logConsole(`Mission clock stopped. Disconnecting ${deviceType.toUpperCase()} port...`, 'warning');
         if (ws && ws.readyState === WebSocket.OPEN) {
           ws.send(JSON.stringify({ type: 'disconnect_port', payload: { deviceType } }));
         }
@@ -1408,50 +1824,69 @@
     function handleTelemetry(data, source) {
       // Safe normalization with fallback values to protect UI calculations (toFixed)
       const safeData = {
-        altitude:       data.altitude !== undefined ? (Number(data.altitude) || 0) : 0,
-        pressure:       data.pressure !== undefined ? (Number(data.pressure) || 1013.25) : 1013.25,
-        velocity:       data.velocity !== undefined ? (Number(data.velocity) || 0) : 0,
+        altitude: data.altitude !== undefined ? (Number(data.altitude) || 0) : 0,
+        pressure: data.pressure !== undefined ? (Number(data.pressure) || 1013.25) : 1013.25,
+        velocity: data.velocity !== undefined ? (Number(data.velocity) || 0) : 0,
         batteryVoltage: data.batteryVoltage !== undefined ? (Number(data.batteryVoltage) || 0) : 0,
-        accelX:         data.accelX !== undefined ? (Number(data.accelX) || 0) : 0,
-        accelY:         data.accelY !== undefined ? (Number(data.accelY) || 0) : 0,
-        accelZ:         data.accelZ !== undefined ? (Number(data.accelZ) || 0) : 0,
-        roll:           data.roll !== undefined ? (Number(data.roll) || 0) : 0,
-        pitch:          data.pitch !== undefined ? (Number(data.pitch) || 0) : 0,
-        yaw:            data.yaw !== undefined ? (Number(data.yaw) || 0) : 0,
-        lat:            data.lat !== undefined ? (Number(data.lat) || 0) : 0,
-        lon:            data.lon !== undefined ? (Number(data.lon) || 0) : 0,
-        statusBits:     data.statusBits !== undefined ? (Number(data.statusBits) || 0) : 0
+        accelX: data.accelX !== undefined ? (Number(data.accelX) || 0) : 0,
+        accelY: data.accelY !== undefined ? (Number(data.accelY) || 0) : 0,
+        accelZ: data.accelZ !== undefined ? (Number(data.accelZ) || 0) : 0,
+        roll: data.roll !== undefined ? (Number(data.roll) || 0) : 0,
+        pitch: data.pitch !== undefined ? (Number(data.pitch) || 0) : 0,
+        yaw: data.yaw !== undefined ? (Number(data.yaw) || 0) : 0,
+        lat: data.lat !== undefined ? (Number(data.lat) || 0) : 0,
+        lon: data.lon !== undefined ? (Number(data.lon) || 0) : 0,
+        statusBits: data.statusBits !== undefined ? (Number(data.statusBits) || 0) : 0,
+        temperature: data.temperature !== undefined ? (Number(data.temperature) || 0) : 0,
+        gpsTime: data.gpsTime || '',
+        gpsAlt: data.gpsAlt !== undefined ? (Number(data.gpsAlt) || 0) : 0,
+        gpsSats: data.gpsSats !== undefined ? (Number(data.gpsSats) || 0) : 0,
+        packetNumber: data.packetNumber !== undefined ? (Number(data.packetNumber) || 0) : 0
       };
 
       // Normalise server field names → state object key names
       const norm = {
-        alt:        safeData.altitude,
-        pres:       safeData.pressure,
-        vel:        safeData.velocity,
-        bat:        safeData.batteryVoltage,
-        ax:         safeData.accelX,
-        ay:         safeData.accelY,
-        az:         safeData.accelZ,
-        roll:       safeData.roll,
-        pitch:      safeData.pitch,
-        yaw:        safeData.yaw,
-        lat:        safeData.lat,
-        lon:        safeData.lon,
+        alt: safeData.altitude,
+        pres: safeData.pressure,
+        vel: safeData.velocity,
+        bat: safeData.batteryVoltage,
+        ax: safeData.accelX,
+        ay: safeData.accelY,
+        az: safeData.accelZ,
+        roll: safeData.roll,
+        pitch: safeData.pitch,
+        yaw: safeData.yaw,
+        lat: safeData.lat,
+        lon: safeData.lon,
         statusBits: safeData.statusBits
       };
 
       // Set mission start time on first packet with valid altitude
       if (missionStartTime === null && norm.alt > 0) {
         missionStartTime = Date.now();
+        missionTimeRunning = true;
+        totalPausedDuration = 0;
+        pauseStartTime = null;
+      } else if (!missionTimeRunning && missionStartTime !== null) {
+        if (pauseStartTime !== null) {
+          totalPausedDuration += (Date.now() - pauseStartTime);
+          pauseStartTime = null;
+        }
+        missionTimeRunning = true;
+        logConsole(`Mission clock resumed on active telemetry from ${source.toUpperCase()}`, 'success');
       }
 
       if (source === 'rocket') {
-        state.rocket = { ...state.rocket, ...norm,
-          packets: (state.rocket.packets || 0) + 1 };
+        state.rocket = {
+          ...state.rocket, ...norm,
+          packets: (state.rocket.packets || 0) + 1
+        };
         updateRocketUI(safeData);
       } else {
-        state.cansat = { ...state.cansat, ...norm,
-          packets: (state.cansat.packets || 0) + 1 };
+        state.cansat = {
+          ...state.cansat, ...norm,
+          packets: (state.cansat.packets || 0) + 1
+        };
         updateCanSatUI(safeData);
       }
       state.lastRx = new Date();
@@ -1462,6 +1897,7 @@
     // MAPPING & DISTANCE
     // ═══════════════════════════════════════════════════
     let map = null;
+    let tileLayer = null;
     let markerR = null;
     let markerC = null;
     let markerG = null;
@@ -1477,21 +1913,21 @@
     function initializeMap() {
       // Zoom 15 provides a clear 100m precision scale
       map = L.map('leaflet-map').setView([groundStationCoords.lat, groundStationCoords.lon], 15);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap contributors'
       }).addTo(map);
 
       const icons = {
-        gcs: L.divIcon({ html: '<div style="background:#007bff; width:14px; height:14px; border-radius:50%; border:2.5px solid #fff; box-shadow: 0 0 5px rgba(0,0,0,0.3)"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }),
-        rocket: L.divIcon({ html: '<div style="background:#dc3545; width:16px; height:16px; border-radius:50%; border:2.5px solid #fff; box-shadow: 0 0 5px rgba(0,0,0,0.3)"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }),
-        cansat: L.divIcon({ html: '<div style="background:#fd7e14; width:14px; height:14px; border-radius:50%; border:2.5px solid #fff; box-shadow: 0 0 5px rgba(0,0,0,0.3)"></div>', iconSize: [14, 14], iconAnchor: [7, 7] })
+        gcs: L.divIcon({ html: '<div style="background:#00d2ff; width:14px; height:14px; border-radius:50%; border:2px solid #fff; box-shadow: 0 0 10px #00d2ff"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }),
+        rocket: L.divIcon({ html: '<div style="background:#ff3b30; width:16px; height:16px; border-radius:50%; border:2px solid #fff; box-shadow: 0 0 12px #ff3b30"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }),
+        cansat: L.divIcon({ html: '<div style="background:#ff7600; width:14px; height:14px; border-radius:50%; border:2px solid #fff; box-shadow: 0 0 10px #ff7600"></div>', iconSize: [14, 14], iconAnchor: [7, 7] })
       };
 
       markerG = L.marker([groundStationCoords.lat, groundStationCoords.lon], { icon: icons.gcs, draggable: true }).addTo(map).bindPopup('Ground Station (GCS)');
       markerR = L.marker([lastRocketCoords.lat, lastRocketCoords.lon], { icon: icons.rocket }).addTo(map).bindPopup('Rocket');
       markerC = L.marker([lastCansatCoords.lat, lastCansatCoords.lon], { icon: icons.cansat }).addTo(map).bindPopup('CanSat');
 
-      markerG.on('dragend', function(e) {
+      markerG.on('dragend', function (e) {
         const pos = e.target.getLatLng();
         groundStationCoords = { lat: pos.lat, lon: pos.lng };
         document.getElementById('maps-latitude').value = pos.lat.toFixed(6);
@@ -1554,9 +1990,15 @@
     }
 
     function updateDistances() {
-      const drg = haversine(lastRocketCoords.lat, lastRocketCoords.lon, groundStationCoords.lat, groundStationCoords.lon);
-      const dcg = haversine(lastCansatCoords.lat, lastCansatCoords.lon, groundStationCoords.lat, groundStationCoords.lon);
-      const drc = haversine(lastRocketCoords.lat, lastRocketCoords.lon, lastCansatCoords.lat, lastCansatCoords.lon);
+      let drg = haversine(lastRocketCoords.lat, lastRocketCoords.lon, groundStationCoords.lat, groundStationCoords.lon);
+      let dcg = haversine(lastCansatCoords.lat, lastCansatCoords.lon, groundStationCoords.lat, groundStationCoords.lon);
+      let drc = haversine(lastRocketCoords.lat, lastRocketCoords.lon, lastCansatCoords.lat, lastCansatCoords.lon);
+
+      if (locModeActive) {
+        if (lastRocketCoords && typeof lastRocketCoords.loc_dist_rg === 'number') drg = lastRocketCoords.loc_dist_rg;
+        if (lastCansatCoords && typeof lastCansatCoords.loc_dist_cg === 'number') dcg = lastCansatCoords.loc_dist_cg;
+        if (lastCansatCoords && typeof lastCansatCoords.loc_dist_rc === 'number') drc = lastCansatCoords.loc_dist_rc;
+      }
 
       document.getElementById('dist-rocket-ground').innerHTML = `Rocket &lt;--&gt; Ground: <span>${drg.toFixed(1)}</span> m`;
       document.getElementById('dist-cansat-ground').innerHTML = `Cansat &lt;--&gt; Ground: <span>${dcg.toFixed(1)}</span> m`;
@@ -1590,8 +2032,11 @@
         }
 
         // Auto-fit bounds of the map to display all three markers with high precision!
-        const bounds = L.latLngBounds([pR, pC, pG]);
-        map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+        const trackCb = document.getElementById('auto-track-cb');
+        if (trackCb && trackCb.checked) {
+          const bounds = L.latLngBounds([pR, pC, pG]);
+          map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+        }
       }
     }
 
@@ -1607,17 +2052,17 @@
 
     function computeStatusBits(alt, batteryVoltage) {
       let bits = 0b0000000000000000;
-      
+
       // Default sensors and transmission links active
       bits |= (1 << 9);   // GPS FIX
       bits |= (1 << 10);  // BARO OK
       bits |= (1 << 11);  // IMU OK
       bits |= (1 << 12);  // TELE TX
-      
+
       if (state.armed) {
         bits |= (1 << 6); // ARMED
       }
-      if (batteryVoltage < 11.2) {
+      if (batteryVoltage < 11.2 && !locModeActive) {
         bits |= (1 << 8); // BAT LOW
       }
 
@@ -1628,7 +2073,7 @@
 
       if (hasLaunched) {
         bits |= (1 << 0); // LAUNCH
-        
+
         if (alt > maxAltitude) {
           maxAltitude = alt;
         }
@@ -1646,7 +2091,7 @@
         if (apogeeReached) {
           bits |= (1 << 2);  // APOGEE
           bits |= (1 << 14); // DESCENT
-          
+
           // Drogue deploy immediately upon descent
           if ((maxAltitude - alt) > 20) {
             bits |= (1 << 3); // DROGUE
@@ -1679,33 +2124,49 @@
       document.getElementById('r-vel').textContent = d.velocity.toFixed(1);
       document.getElementById('r-bat').textContent = d.batteryVoltage.toFixed(1);
 
-      pushData(chartAlt, 0, d.altitude);
-      pushData(chartAccel, 0, d.accelX);
-      pushData(chartAccel, 1, d.accelY);
-      pushData(chartAccel, 2, d.accelZ);
-      pushData(chartAngle, 0, d.roll);
-      pushData(chartAngle, 1, d.pitch);
-      pushData(chartAngle, 2, d.yaw);
+      updateGauge('r-alt-gauge', d.altitude, 0, 3000);
+      updateGauge('r-pres-gauge', d.pressure, 100, 1100);
+      updateGauge('r-vel-gauge', d.velocity, 0, 100);
+      updateGauge('r-bat-gauge', d.batteryVoltage, 0, 15);
+
+      pushData(chartAlt, 0, d.altitude, true);
+      pushData(chartAccel, 0, d.accelX, true);
+      pushData(chartAccel, 1, d.accelY, false);
+      pushData(chartAccel, 2, d.accelZ, false);
+      pushData(chartAngle, 0, d.roll, true);
+      pushData(chartAngle, 1, d.pitch, false);
+      pushData(chartAngle, 2, d.yaw, false);
 
       update3DOrientation('rocket', d.pitch, d.roll, d.yaw);
 
-      lastRocketCoords = { lat: d.lat, lon: d.lon };
-      if (markerR) markerR.setLatLng([d.lat, d.lon]);
+      // GPS Fix Watchdog (Decoupled lock check)
+      const hasGpsFix = (d.lat !== 0 && d.lon !== 0);
+      const gpsWarnEl = document.getElementById('gps-warning-rocket');
+      if (hasGpsFix) {
+        lastRocketCoords = {
+          lat: d.lat,
+          lon: d.lon,
+          loc_dist_rg: d.loc_dist_rg
+        };
+        if (markerR) markerR.setLatLng([d.lat, d.lon]);
+        if (gpsWarnEl) gpsWarnEl.style.display = 'none';
+      } else {
+        if (gpsWarnEl) gpsWarnEl.style.display = 'block';
+      }
 
-      // Raw
+      // Raw inspector update for all 22 fields
+      document.getElementById('raw-r-pkt').textContent = d.packetNumber !== undefined ? d.packetNumber : '--';
       document.getElementById('raw-r-alt').textContent = d.altitude.toFixed(2);
       document.getElementById('raw-r-pres').textContent = d.pressure.toFixed(2);
-      document.getElementById('raw-r-ax').textContent = d.accelX.toFixed(2);
-      document.getElementById('raw-r-angx').textContent = d.roll.toFixed(2);
-
-      if (d.statusBits !== undefined) {
-        document.getElementById('r-sens-baro').textContent =
-          (d.statusBits & (1 << 10)) ? 'BARO: OK' : 'BARO: FAIL';
-        document.getElementById('r-sens-imu').textContent =
-          (d.statusBits & (1 << 11)) ? 'IMU: OK' : 'IMU: FAIL';
-        document.getElementById('r-sens-gps').textContent =
-          (d.statusBits & (1 << 9))  ? 'GPS: LOCK' : 'GPS: NO FIX';
-      }
+      document.getElementById('raw-r-vel').textContent = d.velocity.toFixed(2);
+      document.getElementById('raw-r-accel').textContent = `${d.accelX.toFixed(2)} / ${d.accelY.toFixed(2)} / ${d.accelZ.toFixed(2)}`;
+      document.getElementById('raw-r-gyro').textContent = `${d.roll.toFixed(2)} / ${d.pitch.toFixed(2)} / ${d.yaw.toFixed(2)}`;
+      document.getElementById('raw-r-temp').textContent = d.temperature !== undefined ? d.temperature.toFixed(1) : '--';
+      document.getElementById('raw-r-bat').textContent = d.batteryVoltage.toFixed(2);
+      document.getElementById('raw-r-gpstime').textContent = d.gpsTime || '--';
+      document.getElementById('raw-r-gpspos').textContent = (d.lat !== 0 || d.lon !== 0) ? `${d.lat.toFixed(5)}, ${d.lon.toFixed(5)}` : '0.00000, 0.00000';
+      document.getElementById('raw-r-gpsalt').textContent = `${d.gpsSats} sats / ${d.gpsAlt.toFixed(1)}m`;
+      document.getElementById('raw-r-status').textContent = '0x' + (d.statusBits || 0).toString(16).toUpperCase();
     }
 
     function updateCanSatUI(d) {
@@ -1714,43 +2175,60 @@
       document.getElementById('c-vel').textContent = d.velocity.toFixed(1);
       document.getElementById('c-bat').textContent = d.batteryVoltage.toFixed(1);
 
-      pushData(chartAlt, 1, d.altitude);
-      pushData(chartAccelCansat, 0, d.accelX);
-      pushData(chartAccelCansat, 1, d.accelY);
-      pushData(chartAccelCansat, 2, d.accelZ);
-      pushData(chartAngleCansat, 0, d.roll);
-      pushData(chartAngleCansat, 1, d.pitch);
-      pushData(chartAngleCansat, 2, d.yaw);
+      updateGauge('c-alt-gauge', d.altitude, 0, 3000);
+      updateGauge('c-pres-gauge', d.pressure, 100, 1100);
+      updateGauge('c-vel-gauge', d.velocity, 0, 100);
+      updateGauge('c-bat-gauge', d.batteryVoltage, 0, 15);
+
+      pushData(chartAlt, 1, d.altitude, false);
+      pushData(chartAccelCansat, 0, d.accelX, true);
+      pushData(chartAccelCansat, 1, d.accelY, false);
+      pushData(chartAccelCansat, 2, d.accelZ, false);
+      pushData(chartAngleCansat, 0, d.roll, true);
+      pushData(chartAngleCansat, 1, d.pitch, false);
+      pushData(chartAngleCansat, 2, d.yaw, false);
 
       update3DOrientation('cansat', d.pitch, d.roll, d.yaw);
 
-      lastCansatCoords = { lat: d.lat, lon: d.lon };
-      if (markerC) markerC.setLatLng([d.lat, d.lon]);
+      // GPS Fix Watchdog (Decoupled lock check)
+      const hasGpsFix = (d.lat !== 0 && d.lon !== 0);
+      const gpsWarnEl = document.getElementById('gps-warning-cansat');
+      if (hasGpsFix) {
+        lastCansatCoords = {
+          lat: d.lat,
+          lon: d.lon,
+          loc_dist_cg: d.loc_dist_cg,
+          loc_dist_rc: d.loc_dist_rc
+        };
+        if (markerC) markerC.setLatLng([d.lat, d.lon]);
+        if (gpsWarnEl) gpsWarnEl.style.display = 'none';
+      } else {
+        if (gpsWarnEl) gpsWarnEl.style.display = 'block';
+      }
 
-      // Raw
+      // Raw inspector update for all 22 fields
+      document.getElementById('raw-c-pkt').textContent = d.packetNumber !== undefined ? d.packetNumber : '--';
       document.getElementById('raw-c-alt').textContent = d.altitude.toFixed(2);
       document.getElementById('raw-c-pres').textContent = d.pressure.toFixed(2);
-      document.getElementById('raw-c-ax').textContent = d.accelX.toFixed(2);
-      document.getElementById('raw-c-angx').textContent = d.roll.toFixed(2);
-
-      if (d.statusBits !== undefined) {
-        document.getElementById('c-sens-baro').textContent =
-          (d.statusBits & (1 << 10)) ? 'BARO: OK' : 'BARO: FAIL';
-        document.getElementById('c-sens-imu').textContent =
-          (d.statusBits & (1 << 11)) ? 'IMU: OK' : 'IMU: FAIL';
-        document.getElementById('c-sens-gps').textContent =
-          (d.statusBits & (1 << 9))  ? 'GPS: LOCK' : 'GPS: NO FIX';
-      }
+      document.getElementById('raw-c-vel').textContent = d.velocity.toFixed(2);
+      document.getElementById('raw-c-accel').textContent = `${d.accelX.toFixed(2)} / ${d.accelY.toFixed(2)} / ${d.accelZ.toFixed(2)}`;
+      document.getElementById('raw-c-gyro').textContent = `${d.roll.toFixed(2)} / ${d.pitch.toFixed(2)} / ${d.yaw.toFixed(2)}`;
+      document.getElementById('raw-c-temp').textContent = d.temperature !== undefined ? d.temperature.toFixed(1) : '--';
+      document.getElementById('raw-c-bat').textContent = d.batteryVoltage.toFixed(2);
+      document.getElementById('raw-c-gpstime').textContent = d.gpsTime || '--';
+      document.getElementById('raw-c-gpspos').textContent = (d.lat !== 0 || d.lon !== 0) ? `${d.lat.toFixed(5)}, ${d.lon.toFixed(5)}` : '0.00000, 0.00000';
+      document.getElementById('raw-c-gpsalt').textContent = `${d.gpsSats} sats / ${d.gpsAlt.toFixed(1)}m`;
+      document.getElementById('raw-c-status').textContent = '0x' + (d.statusBits || 0).toString(16).toUpperCase();
     }
 
     function updateGlobalStatus(d) {
       // Driver vehicle status register from rocket altitude
       const computedBits = computeStatusBits(state.rocket.alt, state.rocket.bat);
       updateStatusBits(computedBits);
-      
+
       const flEl = document.getElementById('flight-status-hdr');
       if (flEl) flEl.textContent = getPhaseLabel(state.flightPhase);
-      
+
       const rxPackets = (state.rocket.packets || 0) + (state.cansat.packets || 0) + 1;
       document.getElementById('f-pkt-count').textContent = rxPackets;
       document.getElementById('pkt-count').textContent = rxPackets;
@@ -1758,10 +2236,10 @@
 
       updateDistances();
 
-      if (chartAlt)         chartAlt.update('none');
-      if (chartAccel)       chartAccel.update('none');
+      if (chartAlt) chartAlt.update('none');
+      if (chartAccel) chartAccel.update('none');
       if (chartAccelCansat) chartAccelCansat.update('none');
-      if (chartAngle)       chartAngle.update('none');
+      if (chartAngle) chartAngle.update('none');
       if (chartAngleCansat) chartAngleCansat.update('none');
     }
 
@@ -1796,6 +2274,50 @@
         logConsole('SYSTEM DISARMED - CRITICAL LINE IS SAFE', 'success');
       }
     }
+
+    function toggleLOC1() {
+      loc1Active = !loc1Active;
+      locModeActive = loc1Active || loc2Active;
+      const btn = document.getElementById('loc1-btn');
+      if (btn) {
+        if (loc1Active) {
+          btn.textContent = 'LOC1: ON';
+          btn.style.background = '#6a0dad';
+          btn.style.borderColor = 'rgba(180,100,255,0.9)';
+          btn.style.boxShadow = '0 0 12px rgba(160,80,255,0.5)';
+        } else {
+          btn.textContent = 'LOC1: OFF';
+          btn.style.background = '#2d1b69';
+          btn.style.borderColor = 'rgba(180,100,255,0.5)';
+          btn.style.boxShadow = '';
+        }
+      }
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'toggle_loc1', payload: { active: loc1Active } }));
+      }
+    }
+
+    function toggleLOC2() {
+      loc2Active = !loc2Active;
+      locModeActive = loc1Active || loc2Active;
+      const btn = document.getElementById('loc2-btn');
+      if (btn) {
+        if (loc2Active) {
+          btn.textContent = 'LOC2: ON';
+          btn.style.background = '#6a0dad';
+          btn.style.borderColor = 'rgba(180,100,255,0.9)';
+          btn.style.boxShadow = '0 0 12px rgba(160,80,255,0.5)';
+        } else {
+          btn.textContent = 'LOC2: OFF';
+          btn.style.background = '#2d1b69';
+          btn.style.borderColor = 'rgba(180,100,255,0.5)';
+          btn.style.boxShadow = '';
+        }
+      }
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'toggle_loc2', payload: { active: loc2Active } }));
+      }
+    }
     window.startTime = Date.now();
 
     setInterval(() => {
@@ -1806,14 +2328,14 @@
         `${Math.floor(up / 60)}:${String(up % 60).padStart(2, '0')}`;
 
       // Mission elapsed time (starts on first telemetry)
-      if (missionStartTime) {
-        const ms = Date.now() - missionStartTime;
-        const m  = Math.floor(ms / 60000);
-        const s  = Math.floor((ms % 60000) / 1000);
+      if (missionStartTime && missionTimeRunning) {
+        const ms = Date.now() - missionStartTime - totalPausedDuration;
+        const m = Math.floor(ms / 60000);
+        const s = Math.floor((ms % 60000) / 1000);
         const cs = Math.floor((ms % 1000) / 10);
         const el = document.getElementById('mission-time');
         if (el) el.textContent =
-          `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(3,'0')}`;
+          `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(cs).padStart(3, '0')}`;
       }
     }, 100);   // 100ms interval for centisecond display
 
@@ -1833,8 +2355,41 @@
       }
     });
 
-    logConsole('GCS Premium Cockpit Dashboard initialized.', 'success');
-
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const body = document.body;
+        body.classList.toggle('day-mode');
+        const isDay = body.classList.contains('day-mode');
+        themeBtn.textContent = isDay ? '🌙 Night Mode' : '☀️ Day Mode';
+        
+        // Update Leaflet tile layer url (keep full color OpenStreetMap active in both Day and Night modes)
+        if (tileLayer && map) {
+          tileLayer.setUrl('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
+        }
+        
+        // Update Chart colors
+        const gridColor = isDay ? 'rgba(0, 102, 204, 0.08)' : 'rgba(0, 210, 255, 0.08)';
+        const textColor = isDay ? '#2c3e50' : '#cfd8dc';
+        
+        const allCharts = [chartAlt, chartAccel, chartAccelCansat, chartAngle, chartAngleCansat];
+        allCharts.forEach(c => {
+          if (!c) return;
+          c.options.scales.x.grid.color = gridColor;
+          c.options.scales.x.ticks.color = textColor;
+          c.options.scales.x.title.color = textColor;
+          
+          c.options.scales.y.grid.color = gridColor;
+          c.options.scales.y.ticks.color = textColor;
+          c.options.scales.y.title.color = textColor;
+          
+          c.options.plugins.legend.labels.color = textColor;
+          c.update('none');
+        });
+        
+        logConsole(`Switched GCS theme to ${isDay ? 'DAY MODE' : 'NIGHT MODE'}`, 'info');
+      });
+    }
   </script>
 </body>
 
